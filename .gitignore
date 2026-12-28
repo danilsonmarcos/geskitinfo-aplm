@@ -1,0 +1,37 @@
+# Enunciados e relatorios (contem dados pessoais do grupo)
+*.pdf
+
+# Gradle / Kotlin
+.gradle/
+.kotlin/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Base de dados local do servidor
+servidor/data/
+
+# Android
+local.properties
+*.apk
+*.aab
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Segredos
+*.jks
+*.keystore
+*.p12
+.env
+client_secret*.json
+
+# IDE e sistema
+.idea/
+*.iml
+.vscode/
+.claude/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
