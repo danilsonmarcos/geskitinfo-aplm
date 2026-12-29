@@ -14,6 +14,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.GesKitInfo">
 
+        <!-- Pede ao telemóvel que instale o leitor de QR juntamente com a app -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="barcode_ui" />
+
         <activity
             android:name=".auth.LoginActivity"
             android:exported="true"
@@ -42,7 +47,10 @@
             android:name=".loan.ReturnActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
             android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".loan.ReadCodeActivity" android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".loan.ReadCodeActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
         <activity android:name=".loan.ReceiptActivity" />
         <activity android:name=".orders.OrderListActivity" />
         <activity android:name=".orders.ToReturnActivity" />

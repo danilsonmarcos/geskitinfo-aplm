@@ -83,7 +83,10 @@
     <string name="comprovativo">Comprovativo de levantamento</string>
     <string name="levantamento_sucesso">Levantamento realizado com sucesso.</string>
 
-    <string name="codigo_do_tecnico">Escreva o código que o técnico lhe mostra.</string>
+    <string name="codigo_do_tecnico">Leia o QR que o técnico lhe mostra, ou escreva o código.</string>
+    <string name="ler_qr">Ler código QR</string>
+    <string name="leitor_indisponivel">O leitor de QR ainda não está disponível neste telemóvel. Escreva o código.</string>
+    <string name="qr_do_pedido">Código QR do pedido %1$s</string>
     <string name="ver_pedido">Ver pedido</string>
     <string name="erro_codigo_pedido">Escreva o código completo, por exemplo PED-2026-AB23CD.</string>
     <string name="ja_levantado">Este pedido já foi levantado.</string>
@@ -97,7 +100,7 @@
     <string name="cuidados_legenda">Até à devolução</string>
     <string name="cuidados_texto">Transporte os equipamentos com cuidado, longe de líquidos e do calor. Guarde todos os acessórios. Se algo se avariar, avise o DTI.</string>
 
-    <string name="codigo_do_solicitante">Escreva o código que o solicitante lhe mostra.</string>
+    <string name="codigo_do_solicitante">Leia o QR que o solicitante lhe mostra, ou escreva o código.</string>
     <string name="por_levantar">Este pedido ainda não foi levantado.</string>
     <string name="ja_devolvido">Este pedido já foi devolvido.</string>
     <string name="nada_a_devolver">Não tem equipamentos por devolver.</string>

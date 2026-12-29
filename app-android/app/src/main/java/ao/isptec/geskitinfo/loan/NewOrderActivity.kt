@@ -38,6 +38,12 @@ class NewOrderActivity : BaseActivity() {
         setScreen(binding.root, binding.topBar.root, getString(title))
         if (orderCode != null) binding.submit.setText(R.string.guardar_alteracoes)
         binding.add.setOnClickListener { add() }
+        binding.scan.setOnClickListener {
+            scanCode {
+                binding.code.setText(it)
+                add()
+            }
+        }
         binding.code.setOnEditorActionListener { _, action, _ ->
             if (action == EditorInfo.IME_ACTION_DONE && binding.add.isEnabled) add()
             true
@@ -51,6 +57,7 @@ class NewOrderActivity : BaseActivity() {
         setLoading(true)
         request({ it.orderDetails(code) }, onError = {
             fail(it)
+            binding.scan.isEnabled = false
             binding.add.isEnabled = false // sem a versão actual não se pode alterar
             binding.submit.isEnabled = false
         }) {
@@ -145,6 +152,7 @@ class NewOrderActivity : BaseActivity() {
     private fun setLoading(loading: Boolean) {
         binding.progress.isVisible = loading
         binding.add.isEnabled = !loading
+        binding.scan.isEnabled = !loading
         if (loading) binding.error.showError(null)
         showItems()
     }

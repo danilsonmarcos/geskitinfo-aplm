@@ -24,6 +24,12 @@ class ReadCodeActivity : BaseActivity() {
         setScreen(binding.root, binding.topBar.root, getString(if (receiving) R.string.menu_receber else R.string.menu_levantar))
         binding.help.setText(if (receiving) R.string.codigo_do_solicitante else R.string.codigo_do_tecnico)
         binding.submit.setOnClickListener { read() }
+        binding.scan.setOnClickListener {
+            scanCode {
+                binding.code.setText(it)
+                read()
+            }
+        }
         binding.code.setOnEditorActionListener { _, action, _ ->
             if (action == EditorInfo.IME_ACTION_DONE && binding.submit.isEnabled) read()
             true
@@ -63,5 +69,6 @@ class ReadCodeActivity : BaseActivity() {
     private fun setLoading(loading: Boolean) {
         binding.progress.isVisible = loading
         binding.submit.isEnabled = !loading
+        binding.scan.isEnabled = !loading
     }
 }

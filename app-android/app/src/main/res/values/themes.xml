@@ -16,7 +16,7 @@
         <item name="android:minHeight">56dp</item>
         <item name="android:layout_marginTop">12dp</item>
         <item name="android:textStyle">bold</item>
-        <item name="backgroundTint">@color/petroleo</item>
+        <item name="backgroundTint">@color/botao_principal</item>
     </style>
 
     <style name="Botao.Contorno" parent="Widget.Material3.Button.OutlinedButton">

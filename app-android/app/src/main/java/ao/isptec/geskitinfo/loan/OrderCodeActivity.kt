@@ -41,6 +41,8 @@ class OrderCodeActivity : BaseActivity() {
         binding = ActivityOrderCodeBinding.inflate(layoutInflater)
         setScreen(binding.root, binding.topBar.root, getString(R.string.codigo_pedido))
         binding.code.text = code
+        binding.qr.setImageBitmap(QrCode.bitmap(code, QR_SCALE))
+        binding.qr.contentDescription = getString(R.string.qr_do_pedido, code)
         if (returning) binding.hint.setText(R.string.mostrar_codigo_tecnico)
         binding.progress.isVisible = true
         binding.selfLoan.isVisible = session.canBorrowForSelf
@@ -112,6 +114,7 @@ class OrderCodeActivity : BaseActivity() {
                 val expired = order.events.lastOrNull()?.type == "EXPIRADO"
                 binding.state.setText(if (expired) R.string.pedido_expirado else R.string.pedido_cancelado)
                 binding.hint.isVisible = false
+                binding.qr.isVisible = false
                 binding.actions.isVisible = false
                 showEquipments(order)
             }
@@ -164,5 +167,6 @@ class OrderCodeActivity : BaseActivity() {
     companion object {
         const val EXTRA_RETURN = "devolucao"
         private const val REFRESH_MS = 3_000L
+        private const val QR_SCALE = 20
     }
 }

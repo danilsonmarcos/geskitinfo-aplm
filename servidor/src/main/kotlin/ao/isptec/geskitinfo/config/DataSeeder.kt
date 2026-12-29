@@ -52,6 +52,13 @@ class DataSeeder(
         equipment("EQ-0004", "Router", "TP-Link", "Archer C6", "Transformador", "DISPONIVEL")
         equipment("EQ-0005", "Câmara", "Logitech", "C920", null, "DISPONIVEL")
         equipment("EQ-0006", "Monitor", "LG", "24MP400", "Cabo HDMI", "AVARIADO")
+        // Livres, para experimentar pedidos com vários equipamentos
+        equipment("EQ-0007", "Portátil", "Lenovo", "ThinkPad E14", "Carregador, rato", "DISPONIVEL")
+        equipment("EQ-0008", "Projector", "BenQ", "MS560", "Cabo HDMI, comando", "DISPONIVEL")
+        equipment("EQ-0009", "Tablet", "Samsung", "Galaxy Tab A9", "Carregador", "DISPONIVEL")
+        equipment("EQ-0010", "Switch", "Cisco", "CBS110-8T", "Transformador", "DISPONIVEL")
+        equipment("EQ-0011", "Microfone", "Fifine", "K669", "Cabo USB, tripé", "DISPONIVEL")
+        equipment("EQ-0012", "Colunas", "JBL", "Go 3", "Cabo USB", "DISPONIVEL")
 
         val now = Instant.now().truncatedTo(ChronoUnit.MINUTES)
         fun daysAgo(days: Long) = now.minus(days, ChronoUnit.DAYS)

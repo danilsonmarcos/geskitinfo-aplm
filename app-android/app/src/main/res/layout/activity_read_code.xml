@@ -26,6 +26,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp" />
 
+            <Button
+                android:id="@+id/scan"
+                style="@style/Botao.Contorno"
+                android:text="@string/ler_qr" />
+
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/codeLayout"
                 style="@style/Campo"
