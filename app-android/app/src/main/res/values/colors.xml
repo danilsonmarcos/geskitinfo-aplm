@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="petroleo">#162E3A</color>
+    <color name="coral">#EE5D3E</color>
+    <color name="laranja">#F69826</color>
+    <color name="salva">#96B687</color>
+    <color name="creme">#FDE0AE</color>
+    <color name="fundo">#FFF7E8</color>
+    <color name="branco">#FFFFFF</color>
+    <color name="cinza">#5B6B73</color>
+</resources>

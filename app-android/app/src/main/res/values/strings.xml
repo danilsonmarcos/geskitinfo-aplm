@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GesKitInfo</string>
+    <string name="voltar">Voltar</string>
+    <string name="tentar_novamente">Tentar novamente</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="em_desenvolvimento">Funcionalidade em desenvolvimento</string>
+    <string name="sim">Sim</string>
+    <string name="nao">Não</string>
+
+    <string name="login_subtitulo">Empréstimo de equipamentos do DTI/ISPTEC</string>
+    <string name="email">Email institucional</string>
+    <string name="palavra_passe">Palavra-passe</string>
+    <string name="confirmar_palavra_passe">Confirmar palavra-passe</string>
+    <string name="nome">Nome</string>
+    <string name="departamento">Departamento</string>
+    <string name="entrar">Entrar</string>
+    <string name="entrar_google">Entrar com Google</string>
+    <string name="criar_conta">Criar conta</string>
+    <string name="conta_criada">Conta criada. Já pode entrar.</string>
+    <string name="escolha_departamento">Escolha o seu departamento</string>
+    <string name="google_falhou">Não foi possível entrar com o Google.</string>
+    <string name="google_sem_conta">Não há nenhuma conta Google disponível neste telemóvel.</string>
+
+    <string name="erro_nome">Escreva o seu nome.</string>
+    <string name="erro_email">Use o email @isptec.co.ao.</string>
+    <string name="erro_palavra_passe">Use pelo menos 8 caracteres.</string>
+    <string name="erro_palavra_passe_vazia">Escreva a palavra-passe.</string>
+    <string name="erro_confirmacao">As palavras-passe não são iguais.</string>
+    <string name="erro_departamento">Escolha um departamento.</string>
+
+    <string name="ola">Olá, %1$s</string>
+    <string name="perfil_solicitante">Solicitante</string>
+    <string name="perfil_tecnico">Técnico do DTI</string>
+    <string name="menu_levantar">Levantar equipamento</string>
+    <string name="menu_levantar_desc">Ler o código mostrado pelo técnico</string>
+    <string name="menu_devolver">Devolver equipamento</string>
+    <string name="menu_devolver_desc">Mostrar o código do pedido ao técnico</string>
+    <string name="menu_repasse">Repassar pedido</string>
+    <string name="menu_repasse_desc">Passar a responsabilidade a um colega</string>
+    <string name="menu_meus_pedidos">Meus pedidos</string>
+    <string name="menu_meus_pedidos_desc">Histórico e detalhes</string>
+    <string name="menu_novo_pedido">Novo pedido</string>
+    <string name="menu_novo_pedido_desc">Registar equipamentos para um solicitante</string>
+    <string name="menu_receber">Receber equipamento</string>
+    <string name="menu_receber_desc">Ler o código e registar a devolução</string>
+    <string name="menu_pedidos">Pedidos</string>
+    <string name="menu_pedidos_desc">Todos os pedidos registados</string>
+    <string name="menu_locais">Locais</string>
+    <string name="menu_locais_desc">Registar e consultar locais</string>
+    <string name="minha_sessao">A minha sessão</string>
+    <string name="perfil">Perfil</string>
+    <string name="pedir_nome_proprio">Pode pedir em nome próprio</string>
+    <string name="terminar_sessao">Terminar sessão</string>
+
+    <string name="sem_pedidos">Ainda não há pedidos.</string>
+    <string name="detalhes_pedido">Detalhes do pedido</string>
+    <string name="entrega">Entrega: %1$s</string>
+    <string name="seccao_pedido">Pedido</string>
+    <string name="seccao_equipamentos">Equipamentos (%1$d)</string>
+    <string name="seccao_repasse">Repasse</string>
+    <string name="seccao_devolucao">Devolução</string>
+    <string name="seccao_rastreio">Rastreio</string>
+    <string name="data_pedido">Data do pedido</string>
+    <string name="data">Data</string>
+    <string name="tecnico">Técnico</string>
+    <string name="solicitante">Solicitante</string>
+    <string name="levantado_em">Levantado em</string>
+    <string name="devolver_ate">Devolver até</string>
+    <string name="local_devolucao">Local de devolução</string>
+    <string name="recebido_por">Recebido por</string>
+</resources>
