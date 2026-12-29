@@ -16,7 +16,10 @@ data class Session(
     val isTechnician get() = profile == "TECNICO"
 }
 
-data class OrderSummary(val code: String, val date: String, val status: String, val delivery: String?)
+data class OrderSummary(val code: String, val date: String, val status: String, val delivery: String?) {
+    /** Já foi levantado e os equipamentos ainda não voltaram ao DTI. */
+    val awaitsReturn get() = status == "PENDENTE" || status == "REPASSADO"
+}
 
 data class Person(val name: String, val department: String)
 

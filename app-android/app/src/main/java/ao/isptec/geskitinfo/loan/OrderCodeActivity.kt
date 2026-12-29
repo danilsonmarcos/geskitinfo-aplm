@@ -18,12 +18,14 @@ import ao.isptec.geskitinfo.ui.showError
 
 /**
  * Ecrã 09: mostra o código ao solicitante e pergunta ao servidor, de poucos em poucos segundos,
- * se já houve levantamento. Quando houver, passa ao comprovativo.
+ * se já houve levantamento. Quando houver, passa ao comprovativo. Com [EXTRA_RETURN] é o solicitante
+ * que mostra o código ao técnico, e espera-se pela devolução.
  */
 class OrderCodeActivity : BaseActivity() {
 
     private lateinit var binding: ActivityOrderCodeBinding
     private lateinit var code: String
+    private val returning get() = intent.getBooleanExtra(EXTRA_RETURN, false)
     private var version = 0
     private var shownVersion = -1
 
@@ -39,6 +41,7 @@ class OrderCodeActivity : BaseActivity() {
         binding = ActivityOrderCodeBinding.inflate(layoutInflater)
         setScreen(binding.root, binding.topBar.root, getString(R.string.codigo_pedido))
         binding.code.text = code
+        if (returning) binding.hint.setText(R.string.mostrar_codigo_tecnico)
         binding.progress.isVisible = true
         binding.selfLoan.isVisible = session.canBorrowForSelf
         binding.edit.setOnClickListener {
@@ -91,6 +94,12 @@ class OrderCodeActivity : BaseActivity() {
     }
 
     private fun show(order: OrderDetails) {
+        if (returning) {
+            if (!order.summary.awaitsReturn) return openReceipt(mine = true)
+            binding.state.text = getString(R.string.a_espera_devolucao, order.dueAt?.let { Format.dateTime(it) })
+            showEquipments(order)
+            return refreshLater()
+        }
         when (order.summary.status) {
             "REGISTADO" -> {
                 binding.state.text = getString(R.string.valido_ate, order.expiresAt?.let { Format.dateTime(it) })
@@ -127,7 +136,8 @@ class OrderCodeActivity : BaseActivity() {
         if (visible) {
             startActivity(
                 Intent(this, ReceiptActivity::class.java)
-                    .putExtra(EXTRA_CODE, code).putExtra(ReceiptActivity.EXTRA_MINE, mine),
+                    .putExtra(EXTRA_CODE, code).putExtra(ReceiptActivity.EXTRA_MINE, mine)
+                    .putExtra(ReceiptActivity.EXTRA_RETURN, returning),
             )
         }
         finish()
@@ -151,7 +161,8 @@ class OrderCodeActivity : BaseActivity() {
         for (button in listOf(binding.edit, binding.selfLoan, binding.cancel)) button.isEnabled = !busy
     }
 
-    private companion object {
-        const val REFRESH_MS = 3_000L
+    companion object {
+        const val EXTRA_RETURN = "devolucao"
+        private const val REFRESH_MS = 3_000L
     }
 }

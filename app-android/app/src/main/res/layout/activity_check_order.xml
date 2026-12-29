@@ -28,11 +28,17 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/delivery"
+                style="@style/Etiqueta"
+                android:layout_marginTop="8dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/help"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="@color/cinza"
-                android:text="@string/conferir_ajuda" />
+                android:textColor="@color/cinza" />
 
             <ProgressBar
                 android:id="@+id/progress"
@@ -72,19 +78,19 @@
                 android:visibility="gone">
 
                 <TextView
+                    android:id="@+id/notice"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/aviso_responsabilidade" />
+                    android:layout_height="wrap_content" />
 
                 <Button
                     android:id="@+id/confirm"
-                    style="@style/Botao.Principal"
-                    android:text="@string/confirmar_levantamento" />
+                    style="@style/Botao.Principal" />
 
                 <Button
                     android:id="@+id/cancel"
                     style="@style/Botao.Contorno"
-                    android:text="@string/cancelar_pedido" />
+                    android:text="@string/cancelar_pedido"
+                    android:visibility="gone" />
             </LinearLayout>
 
         </LinearLayout>

@@ -97,6 +97,23 @@
     <string name="cuidados_legenda">Até à devolução</string>
     <string name="cuidados_texto">Transporte os equipamentos com cuidado, longe de líquidos e do calor. Guarde todos os acessórios. Se algo se avariar, avise o DTI.</string>
 
+    <string name="codigo_do_solicitante">Escreva o código que o solicitante lhe mostra.</string>
+    <string name="por_levantar">Este pedido ainda não foi levantado.</string>
+    <string name="ja_devolvido">Este pedido já foi devolvido.</string>
+    <string name="nada_a_devolver">Não tem equipamentos por devolver.</string>
+    <string name="mostrar_codigo_tecnico">Mostre este código ao técnico</string>
+    <string name="a_espera_devolucao">À espera que o técnico registe a devolução. Prazo: %1$s.</string>
+    <string name="conferir_devolucao">Conferir devolução</string>
+    <string name="conferir_devolucao_ajuda">Confira se voltou tudo. Toque num equipamento para ver os detalhes ou relatar um problema.</string>
+    <string name="aviso_devolucao">Os equipamentos com um problema relatado pelo DTI desde o levantamento ficam avariados; os outros voltam a ficar disponíveis.</string>
+    <string name="registar_devolucao">Registar devolução</string>
+    <string name="comprovativo_devolucao">Comprovativo de devolução</string>
+    <string name="recepcao_sucesso">Recepção realizada com sucesso.</string>
+    <string name="devolucao_sucesso">Devolução realizada com sucesso.</string>
+    <string name="devolvido_em">Devolvido em</string>
+    <string name="estado_entrega">Estado da entrega</string>
+    <string name="repassado_a">Repassado a</string>
+
     <string name="relatar_problema">Relatar problema</string>
     <string name="problema_em">Problema em %1$s</string>
     <string name="tipo_problema">Tipo de problema</string>

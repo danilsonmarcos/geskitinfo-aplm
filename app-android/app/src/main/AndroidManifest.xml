@@ -38,9 +38,14 @@
             android:name=".loan.PickupActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".loan.ReturnActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
         <activity android:name=".loan.ReadCodeActivity" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".loan.ReceiptActivity" />
         <activity android:name=".orders.OrderListActivity" />
+        <activity android:name=".orders.ToReturnActivity" />
         <activity android:name=".orders.OrderDetailsActivity" />
     </application>
 </manifest>

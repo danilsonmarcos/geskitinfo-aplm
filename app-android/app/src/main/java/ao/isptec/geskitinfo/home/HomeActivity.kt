@@ -9,6 +9,7 @@ import ao.isptec.geskitinfo.databinding.ItemMenuBinding
 import ao.isptec.geskitinfo.loan.NewOrderActivity
 import ao.isptec.geskitinfo.loan.ReadCodeActivity
 import ao.isptec.geskitinfo.orders.OrderListActivity
+import ao.isptec.geskitinfo.orders.ToReturnActivity
 import ao.isptec.geskitinfo.ui.BaseActivity
 
 /** Ecrãs 03 (solicitante) e 04 (técnico): o mesmo esqueleto com um menu por perfil. */
@@ -19,14 +20,14 @@ class HomeActivity : BaseActivity() {
 
     private val requesterMenu = listOf(
         MenuEntry(R.string.menu_levantar, R.string.menu_levantar_desc, ReadCodeActivity::class.java),
-        MenuEntry(R.string.menu_devolver, R.string.menu_devolver_desc),
+        MenuEntry(R.string.menu_devolver, R.string.menu_devolver_desc, ToReturnActivity::class.java),
         MenuEntry(R.string.menu_repasse, R.string.menu_repasse_desc),
         MenuEntry(R.string.menu_meus_pedidos, R.string.menu_meus_pedidos_desc, OrderListActivity::class.java),
     )
 
     private val technicianMenu = listOf(
         MenuEntry(R.string.menu_novo_pedido, R.string.menu_novo_pedido_desc, NewOrderActivity::class.java),
-        MenuEntry(R.string.menu_receber, R.string.menu_receber_desc),
+        MenuEntry(R.string.menu_receber, R.string.menu_receber_desc, ReadCodeActivity::class.java),
         MenuEntry(R.string.menu_pedidos, R.string.menu_pedidos_desc, OrderListActivity::class.java),
         MenuEntry(R.string.menu_locais, R.string.menu_locais_desc),
     )

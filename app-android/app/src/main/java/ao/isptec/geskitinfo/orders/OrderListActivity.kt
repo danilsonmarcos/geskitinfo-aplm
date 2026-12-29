@@ -18,21 +18,28 @@ import ao.isptec.geskitinfo.ui.showError
 import ao.isptec.geskitinfo.ui.showTag
 
 /** F6: histórico de pedidos. O servidor decide quais são visíveis para cada perfil. */
-class OrderListActivity : BaseActivity() {
+open class OrderListActivity : BaseActivity() {
 
     private lateinit var binding: ActivityOrderListBinding
-    private val adapter = OrderAdapter { order ->
-        // Um pedido ainda por levantar volta ao ecrã do código, onde se pode alterar ou cancelar
-        val screen = if (order.status == "REGISTADO") OrderCodeActivity::class.java else OrderDetailsActivity::class.java
-        startActivity(Intent(this, screen).putExtra(OrderDetailsActivity.EXTRA_CODE, order.code))
-    }
+    private val adapter = OrderAdapter { startActivity(screenFor(it).putExtra(OrderDetailsActivity.EXTRA_CODE, it.code)) }
+
+    protected open val title
+        get() = if (repository.session?.isTechnician == true) R.string.menu_pedidos else R.string.menu_meus_pedidos
+
+    protected open val emptyText = R.string.sem_pedidos
+
+    protected open fun isListed(order: OrderSummary) = true
+
+    /** Um pedido ainda por levantar volta ao ecrã do código, onde se pode alterar ou cancelar. */
+    protected open fun screenFor(order: OrderSummary) =
+        Intent(this, if (order.status == "REGISTADO") OrderCodeActivity::class.java else OrderDetailsActivity::class.java)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val session = repository.session ?: return openLogin()
+        if (repository.session == null) return openLogin()
         binding = ActivityOrderListBinding.inflate(layoutInflater)
-        val title = if (session.isTechnician) R.string.menu_pedidos else R.string.menu_meus_pedidos
         setScreen(binding.root, binding.topBar.root, getString(title))
+        binding.empty.setText(emptyText)
         binding.list.layoutManager = LinearLayoutManager(this)
         binding.list.adapter = adapter
         binding.retry.setOnClickListener { load() }
@@ -58,10 +65,23 @@ class OrderListActivity : BaseActivity() {
             },
         ) {
             binding.progress.isVisible = false
-            binding.empty.isVisible = it.isEmpty()
-            adapter.show(it)
+            val listed = it.filter(::isListed)
+            binding.empty.isVisible = listed.isEmpty()
+            adapter.show(listed)
         }
     }
+}
+
+/** Devolução: o solicitante escolhe o pedido cujo código vai mostrar ao técnico. */
+class ToReturnActivity : OrderListActivity() {
+    override val title = R.string.menu_devolver
+    override val emptyText = R.string.nada_a_devolver
+
+    // Um pedido repassado já não está com este solicitante
+    override fun isListed(order: OrderSummary) = order.status == "PENDENTE"
+
+    override fun screenFor(order: OrderSummary) =
+        Intent(this, OrderCodeActivity::class.java).putExtra(OrderCodeActivity.EXTRA_RETURN, true)
 }
 
 private class OrderAdapter(private val onClick: (OrderSummary) -> Unit) : RecyclerView.Adapter<OrderAdapter.Holder>() {

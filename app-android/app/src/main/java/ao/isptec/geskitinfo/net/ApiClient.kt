@@ -12,6 +12,7 @@ class ApiException(val code: String, message: String, val field: String? = null)
         const val SEM_LIGACAO = "SEM_LIGACAO"
         const val SESSAO_INVALIDA = "SESSAO_INVALIDA"
         const val VERSAO_ALTERADA = "VERSAO_ALTERADA"
+        const val JA_DEVOLVIDO = "JA_DEVOLVIDO"
         const val DEPARTAMENTO_NECESSARIO = "DEPARTAMENTO_NECESSARIO"
     }
 }

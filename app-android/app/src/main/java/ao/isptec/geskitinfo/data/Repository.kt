@@ -80,6 +80,10 @@ class Repository(private val api: ApiClient, private val store: SessionStore) {
             ),
         )
 
+    /** O técnico recebe os equipamentos de volta. */
+    fun returnOrder(code: String): OrderDetails =
+        JsonParser.orderDetails(api.call("POST", "/orders/$code/return"))
+
     /** O técnico que registou o pedido levanta os equipamentos em seu nome. */
     fun selfLoan(code: String, version: Int): OrderDetails =
         JsonParser.orderDetails(api.call("POST", "/orders/$code/self-loan", JSONObject().put("versao", version)))

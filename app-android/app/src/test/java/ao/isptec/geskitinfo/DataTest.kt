@@ -1,6 +1,7 @@
 package ao.isptec.geskitinfo
 
 import ao.isptec.geskitinfo.data.JsonParser
+import ao.isptec.geskitinfo.data.OrderSummary
 import ao.isptec.geskitinfo.data.Problem
 import ao.isptec.geskitinfo.data.Validation
 import ao.isptec.geskitinfo.ui.Format
@@ -47,6 +48,13 @@ class DataTest {
         assertEquals(2, order.version)
         assertEquals(Problem("E1", "OUTRO", "Riscado", "Ana"), order.problems.single())
         assertEquals("2026-12-28T19:47:00Z", order.expiresAt)
+    }
+
+    @Test
+    fun `so falta devolver o que foi levantado e ainda nao voltou`() {
+        val waiting = listOf("REGISTADO", "CANCELADO", "PENDENTE", "REPASSADO", "DEVOLVIDO", "ARQUIVADO")
+            .filter { OrderSummary("P1", "2026-12-28T19:37:00Z", it, null).awaitsReturn }
+        assertEquals(listOf("PENDENTE", "REPASSADO"), waiting)
     }
 
     @Test
