@@ -23,6 +23,8 @@ data class Person(val name: String, val department: String)
 data class Equipment(
     val code: String, val type: String, val brand: String, val model: String,
     val serial: String, val accessories: String?,
+    /** Só vem na consulta ao catálogo, não na lista de equipamentos de um pedido. */
+    val status: String? = null,
 )
 
 data class Transfer(val date: String, val receivedBy: Person)
@@ -40,6 +42,9 @@ data class OrderDetails(
     val handover: Transfer?,
     val devolution: Transfer?,
     val events: List<OrderEvent>,
+    /** Sobe quando o técnico muda a lista; confirma-se sempre a versão que se viu. */
+    val version: Int,
+    val expiresAt: String?,
 )
 
 /** Converte o JSON do servidor nos modelos da app. */
@@ -68,19 +73,23 @@ object JsonParser {
             pickedUpAt = json.text("dataLevantamento"),
             dueAt = json.text("prazoDevolucao"),
             returnPlace = json.text("localDevolucao"),
-            equipments = json.getJSONArray("equipamentos").map {
-                Equipment(
-                    it.getString("codigo"), it.getString("tipo"), it.getString("marca"), it.getString("modelo"),
-                    it.getString("numSerie"), it.text("acessorios"),
-                )
-            },
+            equipments = json.getJSONArray("equipamentos").map(::equipment),
             handover = json.optJSONObject("repasse")?.let(::transfer),
             devolution = json.optJSONObject("devolucao")?.let(::transfer),
             events = json.getJSONArray("eventos").map {
                 OrderEvent(it.getString("tipo"), it.getString("autor"), it.getString("data"))
             },
+            version = json.getInt("versao"),
+            expiresAt = json.text("expiraEm"),
         )
     }
+
+    fun equipment(text: String) = equipment(JSONObject(text))
+
+    private fun equipment(json: JSONObject) = Equipment(
+        json.getString("codigo"), json.getString("tipo"), json.getString("marca"), json.getString("modelo"),
+        json.getString("numSerie"), json.text("acessorios"), json.text("estado"),
+    )
 
     private fun summary(json: JSONObject) = OrderSummary(
         json.getString("codigo"), json.getString("dataPedido"), json.getString("estado"), json.text("estadoEntrega"),

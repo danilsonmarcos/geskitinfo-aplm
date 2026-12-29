@@ -35,12 +35,26 @@ class DataTest {
                "tecnico":{"email":"t@isptec.co.ao","nome":"T","departamento":"DTI"},"solicitante":null,
                "dataLevantamento":null,"prazoDevolucao":null,"localDevolucao":null,
                "equipamentos":[{"codigo":"E1","tipo":"Router","marca":"X","modelo":"Y","numSerie":"S","acessorios":null}],
-               "repasse":null,"devolucao":null,"eventos":[]}""",
+               "repasse":null,"devolucao":null,"eventos":[],"versao":2,"expiraEm":"2026-12-28T19:47:00Z"}""",
         )
         assertNull(order.requester)
         assertNull(order.dueAt)
         assertNull(order.summary.delivery)
         assertNull(order.devolution)
         assertNull(order.equipments.single().accessories)
+        assertEquals(2, order.version)
+        assertEquals("2026-12-28T19:47:00Z", order.expiresAt)
+    }
+
+    @Test
+    fun `aceita codigos de equipamento e de pedido, e recusa o que mudaria o endereco`() {
+        for (code in listOf("EQ-0004", "eq-0004", "PED-2026-35MBDT")) assertTrue(code, Validation.isCode(code))
+        for (code in listOf("", "EQ 4", "../orders", "a/b", "x?y=1", "A".repeat(21))) assertFalse(code, Validation.isCode(code))
+    }
+
+    @Test
+    fun `le o estado de um equipamento do catalogo`() {
+        val json = """{"codigo":"E1","tipo":"Router","marca":"X","modelo":"Y","numSerie":"S","acessorios":"Cabo","estado":"AVARIADO"}"""
+        assertEquals("AVARIADO", JsonParser.equipment(json).status)
     }
 }

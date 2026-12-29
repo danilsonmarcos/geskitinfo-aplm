@@ -213,6 +213,15 @@ class OrderLoanApiTest(
         assertEquals(201, problem(code, technician).status)
         giveBack(code)
         assertEquals(listOf("AVARIADO", "DISPONIVEL"), listOf("T1", "T2").map(::status))
+
+        assertEquals("SEM_PERMISSAO", post("/equipment/T1/repair", requester).text("erro"))
+        assertEquals("AVARIADO", status("T1"))
+        assertEquals("DISPONIVEL", post("/equipment/t1/repair", technician).text("estado"))
+        assertEquals(200, post("/equipment/T1/repair", technician).status)
+        create("T1")
+        assertEquals("EQUIP_NAO_AVARIADO", post("/equipment/T1/repair", technician).text("erro"))
+        assertEquals("RESERVADO", status("T1"))
+        assertEquals("EQUIP_INEXISTENTE", post("/equipment/NADA/repair", technician).text("erro"))
     }
 
     @Test

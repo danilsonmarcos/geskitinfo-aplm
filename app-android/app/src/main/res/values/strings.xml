@@ -53,6 +53,36 @@
     <string name="pedir_nome_proprio">Pode pedir em nome próprio</string>
     <string name="terminar_sessao">Terminar sessão</string>
 
+    <string name="codigo_equipamento">Código do equipamento</string>
+    <string name="adicionar">Adicionar</string>
+    <string name="remover">Remover</string>
+    <string name="fechar">Fechar</string>
+    <string name="concluir">Concluir</string>
+    <string name="erro_codigo">Escreva um código válido, por exemplo EQ-0004.</string>
+    <string name="ja_na_lista">Esse equipamento já está na lista.</string>
+    <string name="equipamento_indisponivel">%1$s não pode ser emprestado: está %2$s.</string>
+    <string name="lista_vazia">Adicione pelo menos um equipamento. Toque num equipamento para ver os detalhes.</string>
+    <string name="gerar_codigo">Gerar código do pedido</string>
+    <string name="guardar_alteracoes">Guardar alterações</string>
+    <string name="alterar_equipamentos">Alterar equipamentos</string>
+    <string name="marcar_reparado">Marcar como reparado</string>
+    <string name="reparado">%1$s já pode ser emprestado.</string>
+    <string name="marca_modelo">Marca e modelo</string>
+    <string name="num_serie">Número de série</string>
+    <string name="acessorios">Acessórios</string>
+    <string name="estado">Estado</string>
+    <string name="codigo_pedido">Código do pedido</string>
+    <string name="mostrar_codigo">Mostre este código ao solicitante</string>
+    <string name="valido_ate">À espera do levantamento. Válido até %1$s.</string>
+    <string name="levantar_em_meu_nome">Levantar em meu nome</string>
+    <string name="confirmar_em_meu_nome">Fica responsável pelos equipamentos e pela sua devolução.</string>
+    <string name="cancelar_pedido">Cancelar pedido</string>
+    <string name="confirmar_cancelar">Os equipamentos voltam a ficar disponíveis.</string>
+    <string name="pedido_cancelado">O pedido foi cancelado.</string>
+    <string name="pedido_expirado">O pedido expirou sem levantamento. Os equipamentos voltaram a ficar disponíveis.</string>
+    <string name="comprovativo">Comprovativo de levantamento</string>
+    <string name="levantamento_sucesso">Levantamento realizado com sucesso.</string>
+
     <string name="sem_pedidos">Ainda não há pedidos.</string>
     <string name="detalhes_pedido">Detalhes do pedido</string>
     <string name="entrega">Entrega: %1$s</string>

@@ -2,6 +2,7 @@ package ao.isptec.geskitinfo.data
 
 import ao.isptec.geskitinfo.net.ApiClient
 import ao.isptec.geskitinfo.net.ApiException
+import org.json.JSONArray
 import org.json.JSONObject
 
 /** Ponto único de acesso aos dados. Os métodos bloqueiam: chamar com BaseActivity.request { }. */
@@ -47,6 +48,29 @@ class Repository(private val api: ApiClient, private val store: SessionStore) {
     fun orders(): List<OrderSummary> = JsonParser.orders(api.call("GET", "/orders"))
 
     fun orderDetails(code: String): OrderDetails = JsonParser.orderDetails(api.call("GET", "/orders/$code"))
+
+    fun equipment(code: String): Equipment = JsonParser.equipment(api.call("GET", "/equipment/$code"))
+
+    fun repairEquipment(code: String): Equipment = JsonParser.equipment(api.call("POST", "/equipment/$code/repair"))
+
+    fun createOrder(equipments: List<String>): OrderDetails =
+        JsonParser.orderDetails(api.call("POST", "/orders", JSONObject().put("equipamentos", JSONArray(equipments))))
+
+    fun updateOrder(code: String, version: Int, equipments: List<String>): OrderDetails =
+        JsonParser.orderDetails(
+            api.call(
+                "PUT", "/orders/$code/items",
+                JSONObject().put("versao", version).put("equipamentos", JSONArray(equipments)),
+            ),
+        )
+
+    fun cancelOrder(code: String) {
+        api.call("POST", "/orders/$code/cancel")
+    }
+
+    /** O técnico que registou o pedido levanta os equipamentos em seu nome. */
+    fun selfLoan(code: String, version: Int): OrderDetails =
+        JsonParser.orderDetails(api.call("POST", "/orders/$code/self-loan", JSONObject().put("versao", version)))
 
     private fun open(response: String): Session = JsonParser.session(response).also(store::save)
 }

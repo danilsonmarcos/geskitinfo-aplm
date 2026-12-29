@@ -26,6 +26,15 @@
         <activity android:name=".auth.RegisterActivity" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".home.HomeActivity" />
         <activity android:name=".home.SessionActivity" />
+        <!-- Tratam a rotação sem recriar o ecrã, para não perder a lista nem a resposta do servidor -->
+        <activity
+            android:name=".loan.NewOrderActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".loan.OrderCodeActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" />
+        <activity android:name=".loan.ReceiptActivity" />
         <activity android:name=".orders.OrderListActivity" />
         <activity android:name=".orders.OrderDetailsActivity" />
     </application>

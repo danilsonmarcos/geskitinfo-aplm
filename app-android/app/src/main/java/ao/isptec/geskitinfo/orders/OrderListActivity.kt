@@ -11,6 +11,7 @@ import ao.isptec.geskitinfo.R
 import ao.isptec.geskitinfo.data.OrderSummary
 import ao.isptec.geskitinfo.databinding.ActivityOrderListBinding
 import ao.isptec.geskitinfo.databinding.ItemOrderBinding
+import ao.isptec.geskitinfo.loan.OrderCodeActivity
 import ao.isptec.geskitinfo.ui.BaseActivity
 import ao.isptec.geskitinfo.ui.Format
 import ao.isptec.geskitinfo.ui.showError
@@ -21,9 +22,9 @@ class OrderListActivity : BaseActivity() {
 
     private lateinit var binding: ActivityOrderListBinding
     private val adapter = OrderAdapter { order ->
-        startActivity(
-            Intent(this, OrderDetailsActivity::class.java).putExtra(OrderDetailsActivity.EXTRA_CODE, order.code),
-        )
+        // Um pedido ainda por levantar volta ao ecrã do código, onde se pode alterar ou cancelar
+        val screen = if (order.status == "REGISTADO") OrderCodeActivity::class.java else OrderDetailsActivity::class.java
+        startActivity(Intent(this, screen).putExtra(OrderDetailsActivity.EXTRA_CODE, order.code))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

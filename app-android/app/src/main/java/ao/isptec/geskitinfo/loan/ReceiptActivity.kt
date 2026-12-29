@@ -1,0 +1,63 @@
+package ao.isptec.geskitinfo.loan
+
+import android.os.Bundle
+import androidx.core.view.isVisible
+import ao.isptec.geskitinfo.R
+import ao.isptec.geskitinfo.data.OrderDetails
+import ao.isptec.geskitinfo.databinding.ActivityReceiptBinding
+import ao.isptec.geskitinfo.orders.OrderDetailsActivity.Companion.EXTRA_CODE
+import ao.isptec.geskitinfo.ui.BaseActivity
+import ao.isptec.geskitinfo.ui.Format
+import ao.isptec.geskitinfo.ui.addSection
+import ao.isptec.geskitinfo.ui.showError
+
+/** Ecrã 10: comprovativo de levantamento, para o técnico. */
+class ReceiptActivity : BaseActivity() {
+
+    private lateinit var binding: ActivityReceiptBinding
+    private lateinit var code: String
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (repository.session == null) return openLogin()
+        code = intent.getStringExtra(EXTRA_CODE) ?: return finish()
+        binding = ActivityReceiptBinding.inflate(layoutInflater)
+        setScreen(binding.root, binding.topBar.root, getString(R.string.comprovativo))
+        binding.retry.setOnClickListener { load() }
+        binding.done.setOnClickListener { finish() }
+        load()
+    }
+
+    private fun load() {
+        binding.progress.isVisible = true
+        binding.error.showError(null)
+        binding.retry.isVisible = false
+        request({ it.orderDetails(code) }, onError = {
+            binding.progress.isVisible = false
+            binding.error.showError(it.message)
+            binding.retry.isVisible = true
+        }) {
+            binding.progress.isVisible = false
+            show(it)
+        }
+    }
+
+    private fun show(order: OrderDetails) {
+        binding.message.setText(R.string.levantamento_sucesso)
+        binding.message.isVisible = true
+        binding.sections.removeAllViews()
+        binding.sections.addSection(
+            order.summary.code,
+            listOf(
+                getString(R.string.solicitante) to order.requester?.name,
+                getString(R.string.departamento) to order.requester?.department,
+                getString(R.string.levantado_em) to order.pickedUpAt?.let { Format.dateTime(it) },
+                getString(R.string.devolver_ate) to order.dueAt?.let { Format.dateTime(it) },
+            ),
+        )
+        binding.sections.addSection(
+            getString(R.string.seccao_equipamentos, order.equipments.size),
+            order.equipments.map { "${it.code} · ${it.type}" to "${it.brand} ${it.model}" },
+        )
+    }
+}

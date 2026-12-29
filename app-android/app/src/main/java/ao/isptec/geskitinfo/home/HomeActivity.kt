@@ -6,6 +6,7 @@ import android.widget.Toast
 import ao.isptec.geskitinfo.R
 import ao.isptec.geskitinfo.databinding.ActivityHomeBinding
 import ao.isptec.geskitinfo.databinding.ItemMenuBinding
+import ao.isptec.geskitinfo.loan.NewOrderActivity
 import ao.isptec.geskitinfo.orders.OrderListActivity
 import ao.isptec.geskitinfo.ui.BaseActivity
 
@@ -23,7 +24,7 @@ class HomeActivity : BaseActivity() {
     )
 
     private val technicianMenu = listOf(
-        MenuEntry(R.string.menu_novo_pedido, R.string.menu_novo_pedido_desc),
+        MenuEntry(R.string.menu_novo_pedido, R.string.menu_novo_pedido_desc, NewOrderActivity::class.java),
         MenuEntry(R.string.menu_receber, R.string.menu_receber_desc),
         MenuEntry(R.string.menu_pedidos, R.string.menu_pedidos_desc, OrderListActivity::class.java),
         MenuEntry(R.string.menu_locais, R.string.menu_locais_desc),

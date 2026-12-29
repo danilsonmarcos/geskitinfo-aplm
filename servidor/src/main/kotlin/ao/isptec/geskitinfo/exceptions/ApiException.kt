@@ -22,6 +22,7 @@ enum class ErrorCode(val status: HttpStatus, val message: String) {
     VERSAO_ALTERADA(HttpStatus.CONFLICT, "A lista de equipamentos mudou. Confira-a de novo."),
     EQUIP_INEXISTENTE(HttpStatus.NOT_FOUND, "Equipamento desconhecido."),
     EQUIP_INDISPONIVEL(HttpStatus.CONFLICT, "O equipamento não está disponível."),
+    EQUIP_NAO_AVARIADO(HttpStatus.CONFLICT, "O equipamento não está avariado."),
     SEM_PERMISSAO(HttpStatus.FORBIDDEN, "O perfil não tem autorização para esta operação."),
 }
 
