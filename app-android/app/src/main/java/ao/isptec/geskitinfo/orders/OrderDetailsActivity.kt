@@ -9,6 +9,7 @@ import ao.isptec.geskitinfo.data.Transfer
 import ao.isptec.geskitinfo.databinding.ActivityOrderDetailsBinding
 import ao.isptec.geskitinfo.ui.BaseActivity
 import ao.isptec.geskitinfo.ui.Format
+import ao.isptec.geskitinfo.ui.addProblems
 import ao.isptec.geskitinfo.ui.addSection
 import ao.isptec.geskitinfo.ui.showError
 import ao.isptec.geskitinfo.ui.showTag
@@ -74,6 +75,7 @@ class OrderDetailsActivity : BaseActivity() {
         )
         order.handover?.let { sections.addSection(getString(R.string.seccao_repasse), transferRows(it)) }
         order.devolution?.let { sections.addSection(getString(R.string.seccao_devolucao), transferRows(it)) }
+        sections.addProblems(order.problems)
         sections.addSection(
             getString(R.string.seccao_rastreio),
             order.events.map { "${it.type} · ${Format.dateTime(it.date)}" to it.author },

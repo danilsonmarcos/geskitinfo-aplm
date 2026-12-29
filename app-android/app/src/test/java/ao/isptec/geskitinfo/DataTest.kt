@@ -1,6 +1,7 @@
 package ao.isptec.geskitinfo
 
 import ao.isptec.geskitinfo.data.JsonParser
+import ao.isptec.geskitinfo.data.Problem
 import ao.isptec.geskitinfo.data.Validation
 import ao.isptec.geskitinfo.ui.Format
 import org.junit.Assert.assertEquals
@@ -35,7 +36,8 @@ class DataTest {
                "tecnico":{"email":"t@isptec.co.ao","nome":"T","departamento":"DTI"},"solicitante":null,
                "dataLevantamento":null,"prazoDevolucao":null,"localDevolucao":null,
                "equipamentos":[{"codigo":"E1","tipo":"Router","marca":"X","modelo":"Y","numSerie":"S","acessorios":null}],
-               "repasse":null,"devolucao":null,"eventos":[],"versao":2,"expiraEm":"2026-12-28T19:47:00Z"}""",
+               "repasse":null,"devolucao":null,"eventos":[],"versao":2,"expiraEm":"2026-12-28T19:47:00Z",
+               "problemas":[{"equipamento":"E1","tipo":"OUTRO","descricao":"Riscado","autor":"Ana","data":"2026-12-28T19:40:00Z"}]}""",
         )
         assertNull(order.requester)
         assertNull(order.dueAt)
@@ -43,6 +45,7 @@ class DataTest {
         assertNull(order.devolution)
         assertNull(order.equipments.single().accessories)
         assertEquals(2, order.version)
+        assertEquals(Problem("E1", "OUTRO", "Riscado", "Ana"), order.problems.single())
         assertEquals("2026-12-28T19:47:00Z", order.expiresAt)
     }
 

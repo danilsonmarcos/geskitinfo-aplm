@@ -68,6 +68,18 @@ class Repository(private val api: ApiClient, private val store: SessionStore) {
         api.call("POST", "/orders/$code/cancel")
     }
 
+    /** O solicitante confirma que recebeu os equipamentos da lista que viu. Pode repetir-se sem problema. */
+    fun pickUp(code: String, version: Int): OrderDetails =
+        JsonParser.orderDetails(api.call("POST", "/orders/$code/pickup", JSONObject().put("versao", version)))
+
+    fun reportProblem(code: String, equipment: String, type: String, description: String): OrderDetails =
+        JsonParser.orderDetails(
+            api.call(
+                "POST", "/orders/$code/problems",
+                JSONObject().put("equipamento", equipment).put("tipo", type).put("descricao", description),
+            ),
+        )
+
     /** O técnico que registou o pedido levanta os equipamentos em seu nome. */
     fun selfLoan(code: String, version: Int): OrderDetails =
         JsonParser.orderDetails(api.call("POST", "/orders/$code/self-loan", JSONObject().put("versao", version)))

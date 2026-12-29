@@ -15,7 +15,6 @@ import ao.isptec.geskitinfo.ui.BaseActivity
 import ao.isptec.geskitinfo.ui.Format
 import ao.isptec.geskitinfo.ui.addSection
 import ao.isptec.geskitinfo.ui.showError
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /**
  * Ecrã 09: mostra o código ao solicitante e pergunta ao servidor, de poucos em poucos segundos,
@@ -47,7 +46,7 @@ class OrderCodeActivity : BaseActivity() {
         }
         binding.selfLoan.setOnClickListener {
             confirm(R.string.levantar_em_meu_nome, R.string.confirmar_em_meu_nome) {
-                run({ it.selfLoan(code, version) }) { openReceipt() }
+                run({ it.selfLoan(code, version) }) { openReceipt(mine = true) }
             }
         }
         binding.cancel.setOnClickListener {
@@ -122,20 +121,16 @@ class OrderCodeActivity : BaseActivity() {
     }
 
     /** Tanto a confirmação como a actualização periódica podem chegar aqui; só a primeira conta. */
-    private fun openReceipt() {
+    private fun openReceipt(mine: Boolean = false) {
         if (closing) return
         closing = true
-        if (visible) startActivity(Intent(this, ReceiptActivity::class.java).putExtra(EXTRA_CODE, code))
+        if (visible) {
+            startActivity(
+                Intent(this, ReceiptActivity::class.java)
+                    .putExtra(EXTRA_CODE, code).putExtra(ReceiptActivity.EXTRA_MINE, mine),
+            )
+        }
         finish()
-    }
-
-    private fun confirm(title: Int, message: Int, action: () -> Unit) {
-        MaterialAlertDialogBuilder(this)
-            .setTitle(title)
-            .setMessage(message)
-            .setPositiveButton(title) { _, _ -> action() }
-            .setNegativeButton(R.string.voltar, null)
-            .show()
     }
 
     private fun <T> run(work: (Repository) -> T, onSuccess: (T) -> Unit) {

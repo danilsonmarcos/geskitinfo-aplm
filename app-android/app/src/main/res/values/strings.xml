@@ -83,6 +83,35 @@
     <string name="comprovativo">Comprovativo de levantamento</string>
     <string name="levantamento_sucesso">Levantamento realizado com sucesso.</string>
 
+    <string name="codigo_do_tecnico">Escreva o código que o técnico lhe mostra.</string>
+    <string name="ver_pedido">Ver pedido</string>
+    <string name="erro_codigo_pedido">Escreva o código completo, por exemplo PED-2026-AB23CD.</string>
+    <string name="ja_levantado">Este pedido já foi levantado.</string>
+    <string name="conferir_pedido">Conferir pedido</string>
+    <string name="conferir_ajuda">Confira se recebeu tudo. Toque num equipamento para ver os detalhes ou relatar um problema.</string>
+    <string name="aviso_responsabilidade">Ao confirmar, fica responsável por estes equipamentos até os devolver.</string>
+    <string name="confirmar_levantamento">Confirmar levantamento</string>
+    <string name="levantamento_confirmado">Levantamento confirmado</string>
+    <string name="operacao_sucesso">Operação realizada com sucesso.</string>
+    <string name="cuidados">Cuidados a ter</string>
+    <string name="cuidados_legenda">Até à devolução</string>
+    <string name="cuidados_texto">Transporte os equipamentos com cuidado, longe de líquidos e do calor. Guarde todos os acessórios. Se algo se avariar, avise o DTI.</string>
+
+    <string name="relatar_problema">Relatar problema</string>
+    <string name="problema_em">Problema em %1$s</string>
+    <string name="tipo_problema">Tipo de problema</string>
+    <string name="descricao_problema">Descrição</string>
+    <string name="enviar">Enviar</string>
+    <string name="erro_tipo_problema">Escolha o tipo de problema.</string>
+    <string name="erro_descricao">Descreva o problema.</string>
+    <string name="problema_enviado">Problema registado.</string>
+    <string name="problema_nao_liga">Não liga</string>
+    <string name="problema_dano">Dano físico</string>
+    <string name="problema_acessorio">Acessório em falta</string>
+    <string name="problema_em_falta">Equipamento em falta</string>
+    <string name="problema_outro">Outro</string>
+    <string name="seccao_problemas">Problemas (%1$d)</string>
+
     <string name="sem_pedidos">Ainda não há pedidos.</string>
     <string name="detalhes_pedido">Detalhes do pedido</string>
     <string name="entrega">Entrega: %1$s</string>

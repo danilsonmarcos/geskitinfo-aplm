@@ -81,7 +81,7 @@ class NewOrderActivity : BaseActivity() {
                 "DISPONIVEL" -> addItem(it)
                 else -> {
                     binding.codeLayout.error = getString(R.string.equipamento_indisponivel, it.code, it.status)
-                    if (it.status == "AVARIADO") showEquipment(it) { repair(it.code) }
+                    if (it.status == "AVARIADO") showEquipment(it, R.string.marcar_reparado) { repair(it.code) }
                 }
             }
         }

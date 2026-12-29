@@ -31,6 +31,8 @@ data class Transfer(val date: String, val receivedBy: Person)
 
 data class OrderEvent(val type: String, val author: String, val date: String)
 
+data class Problem(val equipment: String, val type: String, val description: String, val author: String)
+
 data class OrderDetails(
     val summary: OrderSummary,
     val technician: Person,
@@ -45,6 +47,7 @@ data class OrderDetails(
     /** Sobe quando o técnico muda a lista; confirma-se sempre a versão que se viu. */
     val version: Int,
     val expiresAt: String?,
+    val problems: List<Problem>,
 )
 
 /** Converte o JSON do servidor nos modelos da app. */
@@ -81,6 +84,9 @@ object JsonParser {
             },
             version = json.getInt("versao"),
             expiresAt = json.text("expiraEm"),
+            problems = json.getJSONArray("problemas").map {
+                Problem(it.getString("equipamento"), it.getString("tipo"), it.getString("descricao"), it.getString("autor"))
+            },
         )
     }
 

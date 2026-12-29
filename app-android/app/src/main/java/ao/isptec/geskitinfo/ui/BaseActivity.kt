@@ -8,10 +8,12 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import ao.isptec.geskitinfo.GesKitApp
+import ao.isptec.geskitinfo.R
 import ao.isptec.geskitinfo.auth.LoginActivity
 import ao.isptec.geskitinfo.data.Repository
 import ao.isptec.geskitinfo.net.ApiException
 import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /** Comportamento comum dos ecrãs: barra de topo, margens do sistema e pedidos ao servidor. */
 abstract class BaseActivity : AppCompatActivity() {
@@ -62,6 +64,16 @@ abstract class BaseActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    /** Pede confirmação; o botão repete o nome da acção, para se saber o que se está a aceitar. */
+    protected fun confirm(title: Int, message: Int, action: () -> Unit) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(title)
+            .setMessage(message)
+            .setPositiveButton(title) { _, _ -> action() }
+            .setNegativeButton(R.string.voltar, null)
+            .show()
     }
 
     /** Limpa a pilha, para o botão "voltar" não regressar a ecrãs autenticados. */

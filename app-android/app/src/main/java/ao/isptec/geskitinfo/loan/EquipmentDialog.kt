@@ -7,8 +7,8 @@ import ao.isptec.geskitinfo.data.Equipment
 import ao.isptec.geskitinfo.ui.addSection
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
-/** Ecrã 08: detalhes de um equipamento. [onRepair] só se usa para os que estão avariados. */
-fun Context.showEquipment(equipment: Equipment, onRepair: (() -> Unit)? = null) {
+/** Ecrã 08: detalhes de um equipamento, com um botão opcional para o que se pode fazer com ele. */
+fun Context.showEquipment(equipment: Equipment, actionLabel: Int = 0, action: (() -> Unit)? = null) {
     val content = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         val margin = (20 * resources.displayMetrics.density).toInt()
@@ -27,6 +27,6 @@ fun Context.showEquipment(equipment: Equipment, onRepair: (() -> Unit)? = null) 
         .setTitle(equipment.code)
         .setView(content)
         .setNegativeButton(R.string.fechar, null)
-    if (onRepair != null) dialog.setPositiveButton(R.string.marcar_reparado) { _, _ -> onRepair() }
+    if (action != null) dialog.setPositiveButton(actionLabel) { _, _ -> action() }
     dialog.show()
 }

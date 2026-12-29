@@ -11,18 +11,19 @@ import ao.isptec.geskitinfo.ui.Format
 import ao.isptec.geskitinfo.ui.addSection
 import ao.isptec.geskitinfo.ui.showError
 
-/** Ecrã 10: comprovativo de levantamento, para o técnico. */
+/** Ecrãs 10 e 14: comprovativo para o técnico ou, com [EXTRA_MINE], a confirmação para quem levantou. */
 class ReceiptActivity : BaseActivity() {
 
     private lateinit var binding: ActivityReceiptBinding
     private lateinit var code: String
+    private val mine get() = intent.getBooleanExtra(EXTRA_MINE, false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (repository.session == null) return openLogin()
         code = intent.getStringExtra(EXTRA_CODE) ?: return finish()
         binding = ActivityReceiptBinding.inflate(layoutInflater)
-        setScreen(binding.root, binding.topBar.root, getString(R.string.comprovativo))
+        setScreen(binding.root, binding.topBar.root, getString(if (mine) R.string.levantamento_confirmado else R.string.comprovativo))
         binding.retry.setOnClickListener { load() }
         binding.done.setOnClickListener { finish() }
         load()
@@ -43,21 +44,39 @@ class ReceiptActivity : BaseActivity() {
     }
 
     private fun show(order: OrderDetails) {
-        binding.message.setText(R.string.levantamento_sucesso)
+        binding.message.setText(if (mine) R.string.operacao_sucesso else R.string.levantamento_sucesso)
         binding.message.isVisible = true
         binding.sections.removeAllViews()
         binding.sections.addSection(
             order.summary.code,
-            listOf(
-                getString(R.string.solicitante) to order.requester?.name,
-                getString(R.string.departamento) to order.requester?.department,
-                getString(R.string.levantado_em) to order.pickedUpAt?.let { Format.dateTime(it) },
-                getString(R.string.devolver_ate) to order.dueAt?.let { Format.dateTime(it) },
-            ),
+            if (mine) {
+                listOf(
+                    getString(R.string.devolver_ate) to order.dueAt?.let { Format.dateTime(it) },
+                    getString(R.string.local_devolucao) to order.returnPlace,
+                    getString(R.string.tecnico) to order.technician.name,
+                )
+            } else {
+                listOf(
+                    getString(R.string.solicitante) to order.requester?.name,
+                    getString(R.string.departamento) to order.requester?.department,
+                    getString(R.string.levantado_em) to order.pickedUpAt?.let { Format.dateTime(it) },
+                    getString(R.string.devolver_ate) to order.dueAt?.let { Format.dateTime(it) },
+                )
+            },
         )
+        if (mine) {
+            binding.sections.addSection(
+                getString(R.string.cuidados),
+                listOf(getString(R.string.cuidados_legenda) to getString(R.string.cuidados_texto)),
+            )
+        }
         binding.sections.addSection(
             getString(R.string.seccao_equipamentos, order.equipments.size),
             order.equipments.map { "${it.code} · ${it.type}" to "${it.brand} ${it.model}" },
         )
+    }
+
+    companion object {
+        const val EXTRA_MINE = "meu"
     }
 }

@@ -7,6 +7,8 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import ao.isptec.geskitinfo.R
+import ao.isptec.geskitinfo.data.Problem
+import ao.isptec.geskitinfo.loan.ProblemType
 import ao.isptec.geskitinfo.databinding.ViewRowBinding
 import ao.isptec.geskitinfo.databinding.ViewSectionBinding
 
@@ -21,6 +23,17 @@ fun LinearLayout.addSection(title: String, rows: List<Pair<String, String?>>) {
         row.label.text = label
         row.value.text = value
     }
+}
+
+/** Problemas relatados num pedido; não mostra nada se não houver. */
+fun LinearLayout.addProblems(problems: List<Problem>) {
+    if (problems.isEmpty()) return
+    addSection(
+        context.getString(R.string.seccao_problemas, problems.size),
+        problems.map {
+            "${it.equipment} · ${ProblemType.label(context, it.type)}" to "${it.description}\n${it.author}"
+        },
+    )
 }
 
 /** Etiqueta colorida; o texto diz sempre o estado, para não depender só da cor. */

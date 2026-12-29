@@ -7,6 +7,7 @@ import ao.isptec.geskitinfo.R
 import ao.isptec.geskitinfo.databinding.ActivityHomeBinding
 import ao.isptec.geskitinfo.databinding.ItemMenuBinding
 import ao.isptec.geskitinfo.loan.NewOrderActivity
+import ao.isptec.geskitinfo.loan.ReadCodeActivity
 import ao.isptec.geskitinfo.orders.OrderListActivity
 import ao.isptec.geskitinfo.ui.BaseActivity
 
@@ -17,7 +18,7 @@ class HomeActivity : BaseActivity() {
     private class MenuEntry(val title: Int, val description: Int, val activity: Class<*>? = null)
 
     private val requesterMenu = listOf(
-        MenuEntry(R.string.menu_levantar, R.string.menu_levantar_desc),
+        MenuEntry(R.string.menu_levantar, R.string.menu_levantar_desc, ReadCodeActivity::class.java),
         MenuEntry(R.string.menu_devolver, R.string.menu_devolver_desc),
         MenuEntry(R.string.menu_repasse, R.string.menu_repasse_desc),
         MenuEntry(R.string.menu_meus_pedidos, R.string.menu_meus_pedidos_desc, OrderListActivity::class.java),
