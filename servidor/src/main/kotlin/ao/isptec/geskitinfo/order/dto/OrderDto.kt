@@ -40,4 +40,11 @@ data class OrderDetailsDto(
     val repasse: TransferDto?,
     val devolucao: TransferDto?,
     val eventos: List<OrderEventDto>,
+    val versao: Int,
+    val expiraEm: Instant?,
 )
+
+data class CreateOrderRequest(val equipamentos: List<String?>? = null)
+
+/** [equipamentos] é a lista completa que o pedido passa a ter; [versao] é a que o técnico está a ver. */
+data class UpdateItemsRequest(val versao: Int? = null, val equipamentos: List<String?>? = null)

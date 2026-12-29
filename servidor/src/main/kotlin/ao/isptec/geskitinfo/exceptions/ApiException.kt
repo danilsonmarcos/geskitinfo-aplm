@@ -14,6 +14,12 @@ enum class ErrorCode(val status: HttpStatus, val message: String) {
     EMAIL_NAO_INSTITUCIONAL(HttpStatus.FORBIDDEN, "Use uma conta Google com o email @isptec.co.ao."),
     DEPARTAMENTO_NECESSARIO(HttpStatus.CONFLICT, "Primeiro acesso: escolha o departamento."),
     PEDIDO_INEXISTENTE(HttpStatus.NOT_FOUND, "Pedido desconhecido."),
+    PEDIDO_EXPIRADO(HttpStatus.CONFLICT, "O pedido expirou: não foi levantado em 10 minutos."),
+    PEDIDO_CANCELADO(HttpStatus.CONFLICT, "O pedido foi cancelado."),
+    JA_LEVANTADO(HttpStatus.CONFLICT, "O pedido já foi levantado."),
+    VERSAO_ALTERADA(HttpStatus.CONFLICT, "A lista de equipamentos mudou. Confira-a de novo."),
+    EQUIP_INEXISTENTE(HttpStatus.NOT_FOUND, "Equipamento desconhecido."),
+    EQUIP_INDISPONIVEL(HttpStatus.CONFLICT, "O equipamento não está disponível."),
     SEM_PERMISSAO(HttpStatus.FORBIDDEN, "O perfil não tem autorização para esta operação."),
 }
 

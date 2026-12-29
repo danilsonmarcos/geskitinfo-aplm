@@ -53,6 +53,10 @@ CREATE TABLE IF NOT EXISTS orders (
     returned_to      VARCHAR(80) REFERENCES users (email)
 );
 
+-- Colunas da Parte 2, acrescentadas assim para servirem tambem as bases de dados ja criadas
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS version INT DEFAULT 1 NOT NULL; -- sobe quando a lista muda
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS expires_at TIMESTAMP WITH TIME ZONE; -- limite para levantar
+
 CREATE TABLE IF NOT EXISTS order_items (
     order_code     VARCHAR(20) NOT NULL REFERENCES orders (code),
     equipment_code VARCHAR(20) NOT NULL REFERENCES equipments (code),
@@ -63,7 +67,7 @@ CREATE TABLE IF NOT EXISTS order_items (
 CREATE TABLE IF NOT EXISTS order_events (
     order_code   VARCHAR(20) NOT NULL REFERENCES orders (code),
     seq          INT NOT NULL,
-    type         VARCHAR(20) NOT NULL, -- CRIADO | LEVANTADO | REPASSADO | DEVOLVIDO ...
+    type         VARCHAR(20) NOT NULL, -- CRIADO | ALTERADO | CANCELADO | EXPIRADO | LEVANTADO | REPASSADO | DEVOLVIDO ...
     author_email VARCHAR(80) NOT NULL REFERENCES users (email),
     happened_at  TIMESTAMP WITH TIME ZONE NOT NULL,
     PRIMARY KEY (order_code, seq)

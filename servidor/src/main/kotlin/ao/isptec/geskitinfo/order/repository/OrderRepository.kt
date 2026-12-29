@@ -11,6 +11,7 @@ import org.springframework.stereotype.Repository
 import java.sql.ResultSet
 import java.time.Instant
 import java.time.OffsetDateTime
+import java.time.ZoneOffset
 
 @Repository
 class OrderRepository(private val db: JdbcTemplate) {
@@ -46,6 +47,67 @@ class OrderRepository(private val db: JdbcTemplate) {
             code,
         )
 
+    /** Obriga as outras alterações ao mesmo pedido a esperar pelo fim desta transacção. */
+    fun lockByCode(code: String): OrderModel? {
+        db.query("SELECT code FROM orders WHERE code = ? FOR UPDATE", { rs, _ -> rs.getString(1) }, code)
+        return findByCode(code)
+    }
+
+    fun insert(code: String, technician: String, createdAt: Instant, expiresAt: Instant) {
+        db.update(
+            "INSERT INTO orders (code, technician_email, status, created_at, expires_at) VALUES (?,?,?,?,?)",
+            code, technician, OrderStatus.REGISTADO.name, utc(createdAt), utc(expiresAt),
+        )
+    }
+
+    fun addItem(order: String, equipment: String) {
+        db.update("INSERT INTO order_items (order_code, equipment_code) VALUES (?,?)", order, equipment)
+    }
+
+    fun removeItem(order: String, equipment: String) {
+        db.update("DELETE FROM order_items WHERE order_code = ? AND equipment_code = ?", order, equipment)
+    }
+
+    fun incrementVersion(code: String) {
+        db.update("UPDATE orders SET version = version + 1 WHERE code = ?", code)
+    }
+
+    fun cancel(code: String) {
+        db.update("UPDATE orders SET status = ? WHERE code = ?", OrderStatus.CANCELADO.name, code)
+    }
+
+    fun findExpired(now: Instant): List<String> =
+        db.query(
+            "SELECT code FROM orders WHERE status = ? AND expires_at <= ? ORDER BY code",
+            { rs, _ -> rs.getString(1) }, OrderStatus.REGISTADO.name, utc(now),
+        )
+
+    /** Devolve false se entretanto o pedido foi levantado, cancelado ou já expirado por outro. */
+    fun expire(code: String, now: Instant): Boolean =
+        db.update(
+            "UPDATE orders SET status = ? WHERE code = ? AND status = ? AND expires_at <= ?",
+            OrderStatus.CANCELADO.name, code, OrderStatus.REGISTADO.name, utc(now),
+        ) == 1
+
+    /** Os equipamentos reservados para o pedido voltam a ficar disponíveis. */
+    fun releaseEquipments(code: String) {
+        db.update(
+            """UPDATE equipments SET status = 'DISPONIVEL' WHERE status = 'RESERVADO'
+               AND code IN (SELECT equipment_code FROM order_items WHERE order_code = ?)""",
+            code,
+        )
+    }
+
+    fun addEvent(order: String, type: String, author: String, at: Instant) {
+        db.update(
+            """INSERT INTO order_events (order_code, seq, type, author_email, happened_at)
+               SELECT ?, COALESCE(MAX(seq), 0) + 1, ?, ?, ? FROM order_events WHERE order_code = ?""",
+            order, type, author, utc(at), order,
+        )
+    }
+
+    private fun utc(instant: Instant): OffsetDateTime = instant.atOffset(ZoneOffset.UTC)
+
     private val mapper = RowMapper { rs, _ ->
         OrderModel(
             code = rs.getString("code"),
@@ -60,6 +122,8 @@ class OrderRepository(private val db: JdbcTemplate) {
             handedOverTo = rs.person("rep"),
             returnedAt = rs.instant("returned_at"),
             returnedTo = rs.person("dev"),
+            version = rs.getInt("version"),
+            expiresAt = rs.instant("expires_at"),
         )
     }
 

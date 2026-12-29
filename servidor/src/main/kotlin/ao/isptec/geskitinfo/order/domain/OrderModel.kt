@@ -22,6 +22,8 @@ data class OrderModel(
     val handedOverTo: Person?,
     val returnedAt: Instant?,
     val returnedTo: Person?,
+    val version: Int,
+    val expiresAt: Instant?,
 ) {
     /** Só há estado de entrega depois do levantamento, quando passa a existir um prazo. */
     fun deliveryStatus(now: Instant): DeliveryStatus? {
