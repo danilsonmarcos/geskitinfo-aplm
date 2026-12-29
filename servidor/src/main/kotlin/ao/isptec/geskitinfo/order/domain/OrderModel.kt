@@ -1,5 +1,7 @@
 package ao.isptec.geskitinfo.order.domain
 
+import ao.isptec.geskitinfo.auth.domain.SessionModel
+import ao.isptec.geskitinfo.user.domain.Profile
 import java.time.Instant
 
 /** REGISTADO e CANCELADO são internos (antes do levantamento); os restantes são os do enunciado. */
@@ -25,6 +27,10 @@ data class OrderModel(
     val version: Int,
     val expiresAt: Instant?,
 ) {
+    /** Antes do levantamento, basta saber o código, que o técnico mostra presencialmente. */
+    fun isVisibleTo(session: SessionModel): Boolean =
+        session.profile == Profile.TECNICO || requester?.email == session.email || status == OrderStatus.REGISTADO
+
     /** Só há estado de entrega depois do levantamento, quando passa a existir um prazo. */
     fun deliveryStatus(now: Instant): DeliveryStatus? {
         val due = dueAt ?: return null

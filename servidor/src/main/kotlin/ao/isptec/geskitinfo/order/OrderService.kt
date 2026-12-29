@@ -8,12 +8,18 @@ import ao.isptec.geskitinfo.order.dto.OrderDetailsDto
 import ao.isptec.geskitinfo.order.dto.OrderSummaryDto
 import ao.isptec.geskitinfo.order.dto.TransferDto
 import ao.isptec.geskitinfo.order.repository.OrderRepository
+import ao.isptec.geskitinfo.order.repository.ProblemRepository
 import ao.isptec.geskitinfo.user.domain.Profile
 import org.springframework.stereotype.Service
 import java.time.Instant
 
 @Service
-class OrderService(private val orders: OrderRepository, private val expirer: OrderExpirer) {
+class OrderService(
+    private val orders: OrderRepository,
+    private val problems: ProblemRepository,
+    private val expirer: OrderExpirer,
+    private val changes: OrderChanges,
+) {
 
     /** O solicitante vê os seus pedidos; o técnico do DTI vê todos. */
     fun list(session: SessionModel): List<OrderSummaryDto> {
@@ -27,9 +33,12 @@ class OrderService(private val orders: OrderRepository, private val expirer: Ord
     fun details(session: SessionModel, id: String): OrderDetailsDto {
         expirer.run()
         val code = id.trim().uppercase()
-        val order = orders.findByCode(code)
-            ?.takeIf { session.profile == Profile.TECNICO || it.requester?.email == session.email }
-            ?: throw ApiException(ErrorCode.PEDIDO_INEXISTENTE)
+        val order = orders.findByCode(code) ?: throw ApiException(ErrorCode.PEDIDO_INEXISTENTE)
+        if (!order.isVisibleTo(session)) {
+            // Quem lê um código já sem efeito fica a saber porquê
+            throw if (order.status == OrderStatus.CANCELADO) changes.cancelled(order)
+            else ApiException(ErrorCode.PEDIDO_INEXISTENTE)
+        }
         return OrderDetailsDto(
             codigo = order.code,
             dataPedido = order.createdAt,
@@ -46,6 +55,7 @@ class OrderService(private val orders: OrderRepository, private val expirer: Ord
             eventos = orders.findEvents(code),
             versao = order.version,
             expiraEm = order.expiresAt.takeIf { order.status == OrderStatus.REGISTADO },
+            problemas = problems.findByOrder(code),
         )
     }
 }

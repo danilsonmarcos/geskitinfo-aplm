@@ -5,13 +5,10 @@ import ao.isptec.geskitinfo.equipment.domain.EquipmentStatus
 import ao.isptec.geskitinfo.equipment.repository.EquipmentRepository
 import ao.isptec.geskitinfo.exceptions.ApiException
 import ao.isptec.geskitinfo.exceptions.ErrorCode
-import ao.isptec.geskitinfo.order.domain.OrderModel
-import ao.isptec.geskitinfo.order.domain.OrderStatus
 import ao.isptec.geskitinfo.order.dto.CreateOrderRequest
 import ao.isptec.geskitinfo.order.dto.UpdateItemsRequest
 import ao.isptec.geskitinfo.order.repository.OrderRepository
 import org.springframework.stereotype.Service
-import org.springframework.transaction.support.TransactionTemplate
 import java.security.SecureRandom
 import java.time.Duration
 import java.time.Instant
@@ -22,8 +19,7 @@ import java.time.ZoneOffset
 class OrderRegistrationService(
     private val orders: OrderRepository,
     private val equipments: EquipmentRepository,
-    private val expirer: OrderExpirer,
-    private val transaction: TransactionTemplate,
+    private val changes: OrderChanges,
 ) {
     private val random = SecureRandom()
 
@@ -31,7 +27,7 @@ class OrderRegistrationService(
     fun create(session: SessionModel, request: CreateOrderRequest): String {
         session.requireTechnician()
         val codes = validCodes(request.equipamentos)
-        return change {
+        return changes.run {
             val now = Instant.now()
             val order = newCode(now)
             codes.forEach(::reserve)
@@ -47,13 +43,13 @@ class OrderRegistrationService(
         session.requireTechnician()
         val wanted = validCodes(request.equipamentos)
         val version = request.versao ?: throw ApiException(ErrorCode.DADOS_INVALIDOS, "versao")
-        change {
-            val order = lockRegistered(code)
+        changes.run {
+            val order = changes.lockRegistered(code)
             if (order.technician.email != session.email) throw ApiException(ErrorCode.SEM_PERMISSAO)
             if (order.version != version) throw ApiException(ErrorCode.VERSAO_ALTERADA)
 
             val current = orders.findEquipments(order.code).map { it.codigo }.toSet()
-            if (current == wanted.toSet()) return@change
+            if (current == wanted.toSet()) return@run
             // Sempre pela mesma ordem, para duas alterações simultâneas não ficarem à espera uma da outra
             for (item in (current + wanted).sorted()) {
                 if (item !in wanted) {
@@ -71,29 +67,11 @@ class OrderRegistrationService(
 
     /** O técnico que o registou ou o solicitante a quem foi mostrado o código podem desistir do pedido. */
     fun cancel(session: SessionModel, code: String) {
-        change {
-            val order = lockRegistered(code)
+        changes.run {
+            val order = changes.lockRegistered(code)
             orders.releaseEquipments(order.code)
             orders.cancel(order.code)
             orders.addEvent(order.code, "CANCELADO", session.email, Instant.now())
-        }
-    }
-
-    private fun <T : Any> change(block: () -> T): T {
-        expirer.run()
-        return transaction.execute { block() }
-    }
-
-    /** Bloqueia o pedido até ao fim da transacção e confirma que ainda está à espera do levantamento. */
-    private fun lockRegistered(code: String): OrderModel {
-        val order = orders.lockByCode(code.trim().uppercase()) ?: throw ApiException(ErrorCode.PEDIDO_INEXISTENTE)
-        throw when (order.status) {
-            OrderStatus.REGISTADO -> return order
-            OrderStatus.CANCELADO -> {
-                val expired = orders.findEvents(order.code).last().tipo == "EXPIRADO"
-                ApiException(if (expired) ErrorCode.PEDIDO_EXPIRADO else ErrorCode.PEDIDO_CANCELADO)
-            }
-            else -> ApiException(ErrorCode.JA_LEVANTADO)
         }
     }
 

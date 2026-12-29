@@ -3,6 +3,8 @@ package ao.isptec.geskitinfo.order
 import ao.isptec.geskitinfo.auth.domain.SessionModel
 import ao.isptec.geskitinfo.order.dto.CreateOrderRequest
 import ao.isptec.geskitinfo.order.dto.OrderDetailsDto
+import ao.isptec.geskitinfo.order.dto.PickupRequest
+import ao.isptec.geskitinfo.order.dto.ProblemRequest
 import ao.isptec.geskitinfo.order.dto.UpdateItemsRequest
 import org.springframework.http.HttpStatus
 import org.springframework.web.bind.annotation.GetMapping
@@ -20,6 +22,7 @@ import org.springframework.web.bind.annotation.RestController
 class OrderController(
     private val service: OrderService,
     private val registration: OrderRegistrationService,
+    private val loans: OrderLoanService,
 ) {
 
     @GetMapping
@@ -50,4 +53,44 @@ class OrderController(
     @ResponseStatus(HttpStatus.NO_CONTENT)
     fun cancel(@RequestAttribute(SessionModel.ATTRIBUTE) session: SessionModel, @PathVariable("id") id: String) =
         registration.cancel(session, id)
+
+    @PostMapping("/{id}/pickup")
+    fun pickUp(
+        @RequestAttribute(SessionModel.ATTRIBUTE) session: SessionModel,
+        @PathVariable("id") id: String,
+        @RequestBody request: PickupRequest,
+    ): OrderDetailsDto {
+        loans.pickUp(session, id, request)
+        return service.details(session, id)
+    }
+
+    @PostMapping("/{id}/self-loan")
+    fun selfLoan(
+        @RequestAttribute(SessionModel.ATTRIBUTE) session: SessionModel,
+        @PathVariable("id") id: String,
+        @RequestBody request: PickupRequest,
+    ): OrderDetailsDto {
+        loans.selfLoan(session, id, request)
+        return service.details(session, id)
+    }
+
+    @PostMapping("/{id}/problems")
+    @ResponseStatus(HttpStatus.CREATED)
+    fun reportProblem(
+        @RequestAttribute(SessionModel.ATTRIBUTE) session: SessionModel,
+        @PathVariable("id") id: String,
+        @RequestBody request: ProblemRequest,
+    ): OrderDetailsDto {
+        loans.reportProblem(session, id, request)
+        return service.details(session, id)
+    }
+
+    @PostMapping("/{id}/return")
+    fun registerReturn(
+        @RequestAttribute(SessionModel.ATTRIBUTE) session: SessionModel,
+        @PathVariable("id") id: String,
+    ): OrderDetailsDto {
+        loans.registerReturn(session, id)
+        return service.details(session, id)
+    }
 }

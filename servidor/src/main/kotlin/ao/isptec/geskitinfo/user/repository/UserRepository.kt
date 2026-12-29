@@ -55,6 +55,9 @@ class UserRepository(private val db: JdbcTemplate) {
         db.update("UPDATE users SET failed_logins = 0, locked_until = NULL WHERE email = ?", email)
     }
 
+    fun loanHours(profile: Profile): Long =
+        db.queryForObject("SELECT loan_hours FROM profile_config WHERE profile = ?", Long::class.java, profile.name)!!
+
     fun canBorrowForSelf(profile: Profile): Boolean =
         db.queryForObject(
             "SELECT can_borrow_for_self FROM profile_config WHERE profile = ?", Boolean::class.java, profile.name,

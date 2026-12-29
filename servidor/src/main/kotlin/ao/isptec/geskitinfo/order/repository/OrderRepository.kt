@@ -98,6 +98,40 @@ class OrderRepository(private val db: JdbcTemplate) {
         )
     }
 
+    fun pickUp(code: String, requester: String, at: Instant, dueAt: Instant, returnPlace: String) {
+        db.update(
+            """UPDATE orders SET status = ?, requester_email = ?, picked_up_at = ?, due_at = ?, return_place = ?
+               WHERE code = ?""",
+            OrderStatus.PENDENTE.name, requester, utc(at), utc(dueAt), returnPlace, code,
+        )
+    }
+
+    fun lendEquipments(code: String) {
+        db.update(
+            """UPDATE equipments SET status = 'EMPRESTADO' WHERE status = 'RESERVADO'
+               AND code IN (SELECT equipment_code FROM order_items WHERE order_code = ?)""",
+            code,
+        )
+    }
+
+    fun registerReturn(code: String, status: OrderStatus, technician: String, at: Instant) {
+        db.update(
+            "UPDATE orders SET status = ?, returned_at = ?, returned_to = ? WHERE code = ?",
+            status.name, utc(at), technician, code,
+        )
+    }
+
+    fun returnEquipments(code: String, pickedUpAt: Instant) {
+        db.update(
+            """UPDATE equipments SET status = CASE WHEN code IN (
+                   SELECT p.equipment_code FROM problem_reports p JOIN users u ON u.email = p.author_email
+                   WHERE p.order_code = ? AND u.profile = 'TECNICO' AND p.happened_at >= ?
+                 ) THEN 'AVARIADO' ELSE 'DISPONIVEL' END
+               WHERE status = 'EMPRESTADO' AND code IN (SELECT equipment_code FROM order_items WHERE order_code = ?)""",
+            code, utc(pickedUpAt), code,
+        )
+    }
+
     fun addEvent(order: String, type: String, author: String, at: Instant) {
         db.update(
             """INSERT INTO order_events (order_code, seq, type, author_email, happened_at)

@@ -72,3 +72,13 @@ CREATE TABLE IF NOT EXISTS order_events (
     happened_at  TIMESTAMP WITH TIME ZONE NOT NULL,
     PRIMARY KEY (order_code, seq)
 );
+
+CREATE TABLE IF NOT EXISTS problem_reports (
+    id             BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    order_code     VARCHAR(20) NOT NULL REFERENCES orders (code),
+    equipment_code VARCHAR(20) NOT NULL REFERENCES equipments (code),
+    type           VARCHAR(30) NOT NULL, -- NAO_LIGA | DANO_FISICO | ACESSORIO_EM_FALTA | EQUIPAMENTO_EM_FALTA | OUTRO
+    description    VARCHAR(500) NOT NULL,
+    author_email   VARCHAR(80) NOT NULL REFERENCES users (email),
+    happened_at    TIMESTAMP WITH TIME ZONE NOT NULL
+);

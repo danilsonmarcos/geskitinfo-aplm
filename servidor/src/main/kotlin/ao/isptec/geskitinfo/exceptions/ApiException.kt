@@ -17,6 +17,8 @@ enum class ErrorCode(val status: HttpStatus, val message: String) {
     PEDIDO_EXPIRADO(HttpStatus.CONFLICT, "O pedido expirou: não foi levantado em 10 minutos."),
     PEDIDO_CANCELADO(HttpStatus.CONFLICT, "O pedido foi cancelado."),
     JA_LEVANTADO(HttpStatus.CONFLICT, "O pedido já foi levantado."),
+    NAO_LEVANTADO(HttpStatus.CONFLICT, "O pedido ainda não foi levantado."),
+    JA_DEVOLVIDO(HttpStatus.CONFLICT, "O pedido já foi devolvido."),
     VERSAO_ALTERADA(HttpStatus.CONFLICT, "A lista de equipamentos mudou. Confira-a de novo."),
     EQUIP_INEXISTENTE(HttpStatus.NOT_FOUND, "Equipamento desconhecido."),
     EQUIP_INDISPONIVEL(HttpStatus.CONFLICT, "O equipamento não está disponível."),

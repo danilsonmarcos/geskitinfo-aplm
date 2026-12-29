@@ -42,6 +42,7 @@ data class OrderDetailsDto(
     val eventos: List<OrderEventDto>,
     val versao: Int,
     val expiraEm: Instant?,
+    val problemas: List<ProblemDto>,
 )
 
 data class CreateOrderRequest(val equipamentos: List<String?>? = null)
